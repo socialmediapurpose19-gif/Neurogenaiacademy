@@ -1,0 +1,5 @@
+{
+  "name": "NeuroGen AI Academy Admin",
+  "description": "A comprehensive administration software for training institutes featuring role-based access, student enrollment, fee tracking, and timechart management.",
+  "requestFramePermissions": []
+}
