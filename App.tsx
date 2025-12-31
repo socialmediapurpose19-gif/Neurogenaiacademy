@@ -13,7 +13,12 @@ import LoginForm from './components/LoginForm';
 import StaffManagement from './components/StaffManagement';
 
 const App: React.FC = () => {
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  // Persistence for the current login session
+  const [currentUser, setCurrentUser] = useState<User | null>(() => {
+    const saved = localStorage.getItem('academy_session');
+    return saved ? JSON.parse(saved) : null;
+  });
+
   const [activeSection, setActiveSection] = useState<AppSection>(AppSection.DASHBOARD);
   
   // Persistence using LocalStorage
@@ -48,10 +53,25 @@ const App: React.FC = () => {
 
   const [staffList, setStaffList] = useState<Staff[]>(() => {
     const saved = localStorage.getItem('academy_staff');
-    return saved ? JSON.parse(saved) : [
-      { id: '1', name: 'Admin User', phone: '0000000000', email: 'admin@neurogen.ai', designation: 'Academy Lead', role: 'ADMIN', username: 'admin', dateJoined: '2024-01-01' }
+    if (saved) return JSON.parse(saved);
+    
+    // Default initial staff members as requested
+    return [
+      { id: 's1', name: 'Vinoth', phone: '-', email: 'vinoth@neurogen.ai', designation: 'Staff', role: 'STAFF', username: 'vinoth', password: 'vinoth90&', dateJoined: '2024-01-01' },
+      { id: 's2', name: 'Asma', phone: '-', email: 'asma@neurogen.ai', designation: 'Staff', role: 'STAFF', username: 'asma', password: 'asma33^', dateJoined: '2024-01-01' },
+      { id: 's3', name: 'Jegan', phone: '-', email: 'jegan@neurogen.ai', designation: 'Staff', role: 'STAFF', username: 'jegan', password: 'jegan56*', dateJoined: '2024-01-01' },
+      { id: 's4', name: 'RP', phone: '-', email: 'rp@neurogen.ai', designation: 'Staff', role: 'STAFF', username: 'rp', password: 'rp93$', dateJoined: '2024-01-01' }
     ];
   });
+
+  // Effect to save session
+  useEffect(() => {
+    if (currentUser) {
+      localStorage.setItem('academy_session', JSON.stringify(currentUser));
+    } else {
+      localStorage.removeItem('academy_session');
+    }
+  }, [currentUser]);
 
   useEffect(() => {
     localStorage.setItem('academy_enquiries', JSON.stringify(enquiries));
@@ -84,10 +104,11 @@ const App: React.FC = () => {
 
   const handleLogout = () => {
     setCurrentUser(null);
+    localStorage.removeItem('academy_session');
   };
 
   if (!currentUser) {
-    return <LoginForm onLogin={handleLogin} />;
+    return <LoginForm onLogin={handleLogin} staffList={staffList} />;
   }
 
   return (

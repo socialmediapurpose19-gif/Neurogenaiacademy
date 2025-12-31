@@ -19,6 +19,7 @@ const StaffManagement: React.FC<StaffManagementProps> = ({ staffList, onAdd, onU
     designation: '',
     role: 'STAFF',
     username: '',
+    password: '',
     dateJoined: new Date().toISOString().split('T')[0]
   });
 
@@ -42,6 +43,7 @@ const StaffManagement: React.FC<StaffManagementProps> = ({ staffList, onAdd, onU
         designation: staff.designation,
         role: staff.role,
         username: staff.username,
+        password: staff.password || '',
         dateJoined: staff.dateJoined
       });
     } else {
@@ -53,6 +55,7 @@ const StaffManagement: React.FC<StaffManagementProps> = ({ staffList, onAdd, onU
         designation: '',
         role: 'STAFF',
         username: '',
+        password: '',
         dateJoined: new Date().toISOString().split('T')[0]
       });
     }
@@ -180,6 +183,11 @@ const StaffManagement: React.FC<StaffManagementProps> = ({ staffList, onAdd, onU
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Portal Username</label>
                 <input required value={formData.username} onChange={e => setFormData({...formData, username: e.target.value})} className="w-full px-5 py-3 rounded-2xl border border-slate-200 outline-none focus:ring-4 focus:ring-indigo-500/10 font-medium" placeholder="Login ID" />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Access Password</label>
+                <input required type="password" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} className="w-full px-5 py-3 rounded-2xl border border-slate-200 outline-none focus:ring-4 focus:ring-indigo-500/10 font-medium" placeholder="Assign Password" />
               </div>
 
               <div className="space-y-2">

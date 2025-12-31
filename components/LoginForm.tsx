@@ -1,12 +1,13 @@
 
 import React, { useState } from 'react';
-import { User, Role } from '../types';
+import { User, Role, Staff } from '../types';
 
 interface LoginFormProps {
   onLogin: (user: User) => void;
+  staffList: Staff[];
 }
 
-const LoginForm: React.FC<LoginFormProps> = ({ onLogin }) => {
+const LoginForm: React.FC<LoginFormProps> = ({ onLogin, staffList }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<Role>('ADMIN');
@@ -16,21 +17,40 @@ const LoginForm: React.FC<LoginFormProps> = ({ onLogin }) => {
     e.preventDefault();
     setError(null);
 
-    // Hardcoded credentials logic
-    const isAdmin = role === 'ADMIN' && (
-      (username === 'jegan' && password === 'Neuro1234') || 
-      (username === 'Ramraj' && password === 'Ramraj1234')
-    );
-    const isStaff = role === 'STAFF' && username === 'staff' && password === 'Neuro1234';
+    // Strict credential check as requested
+    let validUser: Partial<User> | null = null;
 
-    if (isAdmin || isStaff) {
-      const user: User = {
-        id: Math.random().toString(),
-        username: username,
-        name: username.charAt(0).toUpperCase() + username.slice(1),
-        role: role
+    if (role === 'ADMIN') {
+      if (username === 'Admin' && password === 'Ngaramraj20**') {
+        validUser = { username: 'Admin', name: 'Administrator', role: 'ADMIN' };
+      }
+    } else {
+      // Staff validation
+      const staffCredentials: Record<string, string> = {
+        'vinoth': 'vinoth90&',
+        'asma': 'asma33^',
+        'jegan': 'jegan56*',
+        'rp': 'rp93$'
       };
-      onLogin(user);
+
+      if (staffCredentials[username] === password) {
+        // Find if they exist in the directory to get their display name
+        const profile = staffList.find(s => s.username === username);
+        validUser = { 
+          username: username, 
+          name: profile?.name || username.charAt(0).toUpperCase() + username.slice(1), 
+          role: 'STAFF' 
+        };
+      }
+    }
+
+    if (validUser) {
+      onLogin({
+        id: Math.random().toString(),
+        username: validUser.username!,
+        name: validUser.name!,
+        role: validUser.role!
+      });
     } else {
       setError('Incorrect Id or password');
     }

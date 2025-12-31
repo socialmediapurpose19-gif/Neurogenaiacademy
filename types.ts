@@ -16,6 +16,7 @@ export interface Staff {
   designation: string;
   role: Role;
   username: string;
+  password?: string; // Added for login support
   dateJoined: string;
 }
 
